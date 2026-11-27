@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema name="storage_container" version="1.6">
+    <fieldType name="string" class="solr.StrField" docValues="true"/>
+    <fieldType name="pint" class="solr.IntPointField" docValues="true"/>
+    <fieldType name="plong" class="solr.LongPointField" docValues="true"/>
+    <fieldType name="pdate" class="solr.DatePointField" docValues="true"/>
+    <fieldType name="text_general" class="solr.TextField" positionIncrementGap="100">
+        <analyzer>
+            <tokenizer name="standard"/>
+            <filter name="lowercase"/>
+        </analyzer>
+    </fieldType>
+    <fieldType name="text_identifier" class="solr.TextField">
+        <analyzer>
+            <tokenizer name="keyword"/>
+            <filter name="lowercase"/>
+        </analyzer>
+    </fieldType>
+    <fieldType name="text_sort" class="solr.SortableTextField" docValues="true" sortMissingLast="true">
+        <analyzer>
+            <tokenizer name="standard"/>
+            <filter name="lowercase"/>
+        </analyzer>
+    </fieldType>
+
+    <uniqueKey>id</uniqueKey>
+    <field name="id" type="string" indexed="true" stored="true" required="true" multiValued="false"/>
+    <field name="_version_" type="plong" indexed="true" stored="false"/>
+    <field name="_text_" type="text_general" indexed="true" stored="false" multiValued="true"/>
+
+    <field name="storage_container_id" type="pint" indexed="true" stored="true"/>
+    <field name="site_id" type="pint" indexed="true" stored="true"/>
+    <field name="building_id" type="pint" indexed="true" stored="true"/>
+    <field name="room_id" type="pint" indexed="true" stored="true"/>
+    <field name="zone_group_id" type="pint" indexed="true" stored="true"/>
+    <field name="zone_id" type="pint" indexed="true" stored="true"/>
+    <field name="location_id" type="pint" indexed="true" stored="true"/>
+    <field name="type_id" type="pint" indexed="true" stored="true"/>
+    <field name="template_id" type="pint" indexed="true" stored="true"/>
+    <field name="grid_rows" type="pint" indexed="true" stored="true"/>
+    <field name="grid_columns" type="pint" indexed="true" stored="true"/>
+    <field name="position_count" type="pint" indexed="true" stored="true"/>
+    <field name="date_created" type="pdate" indexed="true" stored="true"/>
+    <field name="last_update" type="pdate" indexed="true" stored="true"/>
+    <field name="number" type="string" indexed="true" stored="true"/>
+    <field name="identifier" type="string" indexed="true" stored="true"/>
+    <field name="title" type="string" indexed="true" stored="true"/>
+    <field name="site_name" type="string" indexed="true" stored="true"/>
+    <field name="building_name" type="string" indexed="true" stored="true"/>
+    <field name="room_name" type="string" indexed="true" stored="true"/>
+    <field name="room_code" type="string" indexed="true" stored="true"/>
+    <field name="zone_group_name" type="string" indexed="true" stored="true"/>
+    <field name="zone_name" type="string" indexed="true" stored="true"/>
+    <field name="location_path" type="string" indexed="true" stored="true"/>
+    <field name="type_name" type="string" indexed="true" stored="true"/>
+    <field name="template_name" type="string" indexed="true" stored="true"/>
+
+    <field name="number_search" type="text_identifier" indexed="true" stored="false"/>
+    <field name="identifier_search" type="text_identifier" indexed="true" stored="false"/>
+    <field name="title_search" type="text_general" indexed="true" stored="false"/>
+    <field name="site_name_search" type="text_general" indexed="true" stored="false"/>
+    <field name="building_name_search" type="text_general" indexed="true" stored="false"/>
+    <field name="room_name_search" type="text_general" indexed="true" stored="false"/>
+    <field name="room_code_search" type="text_general" indexed="true" stored="false"/>
+    <field name="zone_group_name_search" type="text_general" indexed="true" stored="false"/>
+    <field name="zone_name_search" type="text_general" indexed="true" stored="false"/>
+    <field name="location_path_search" type="text_general" indexed="true" stored="false"/>
+    <field name="type_name_search" type="text_general" indexed="true" stored="false"/>
+    <field name="template_name_search" type="text_general" indexed="true" stored="false"/>
+    <field name="title_sort" type="text_sort" indexed="true" stored="false" multiValued="false"/>
+    <field name="room_name_sort" type="text_sort" indexed="true" stored="false" multiValued="false"/>
+    <field name="type_name_sort" type="text_sort" indexed="true" stored="false" multiValued="false"/>
+
+    <copyField source="number" dest="number_search"/>
+    <copyField source="number" dest="_text_"/>
+    <copyField source="identifier" dest="identifier_search"/>
+    <copyField source="identifier" dest="_text_"/>
+    <copyField source="title" dest="title_search"/>
+    <copyField source="title" dest="_text_"/>
+    <copyField source="site_name" dest="site_name_search"/>
+    <copyField source="site_name" dest="_text_"/>
+    <copyField source="building_name" dest="building_name_search"/>
+    <copyField source="building_name" dest="_text_"/>
+    <copyField source="room_name" dest="room_name_search"/>
+    <copyField source="room_name" dest="_text_"/>
+    <copyField source="room_code" dest="room_code_search"/>
+    <copyField source="room_code" dest="_text_"/>
+    <copyField source="zone_group_name" dest="zone_group_name_search"/>
+    <copyField source="zone_group_name" dest="_text_"/>
+    <copyField source="zone_name" dest="zone_name_search"/>
+    <copyField source="zone_name" dest="_text_"/>
+    <copyField source="location_path" dest="location_path_search"/>
+    <copyField source="location_path" dest="_text_"/>
+    <copyField source="type_name" dest="type_name_search"/>
+    <copyField source="type_name" dest="_text_"/>
+    <copyField source="template_name" dest="template_name_search"/>
+    <copyField source="template_name" dest="_text_"/>
+    <copyField source="title" dest="title_sort"/>
+    <copyField source="room_name" dest="room_name_sort"/>
+    <copyField source="type_name" dest="type_name_sort"/>
+</schema>
