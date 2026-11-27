@@ -5,7 +5,7 @@ on:
     branches:
       - main
       - develop
-      - advanced-storage-locations
+      - feature/storage-containers
   pull_request:
     branches:
       - main
