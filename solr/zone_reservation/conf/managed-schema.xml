@@ -20,6 +20,7 @@
     <field name="id" type="string" indexed="true" stored="true" required="true" multiValued="false"/>
 
     <field name="reservation_id" type="pint" indexed="true" stored="true" omitNorms="true"/>
+    <field name="reservation_number" type="lowercase" indexed="true" stored="true" omitNorms="true"/>
     <field name="title" type="string" indexed="true" stored="true" omitNorms="true"/>
     <field name="title_sort" type="text_gen_sort" indexed="true" stored="true" omitNorms="true"/>
     <field name="title_search" type="text_en_splitting" indexed="true" stored="true" omitNorms="true"/>
